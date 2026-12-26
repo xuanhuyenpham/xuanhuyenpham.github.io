@@ -66,7 +66,7 @@ Currently, Manager Blockchain at Nomadic Labs
 
 Currently, Senior Research engineer at EDF R&D
 
-- [Amine ISMAIL](https://www.linkedin.com/in/amine-ismail-4a392526/) (2017) (Thèse CIFRE, NATIXIS): Robust modeling of volatility and application to derivatives pricing and portfolio optimization
+- [Amine ISMAIL](https://www.linkedin.com/in/amine-ismail-85333643a/) (2017) (Thèse CIFRE, NATIXIS): Robust modeling of volatility and application to derivatives pricing and portfolio optimization
 
 Currently, QIS Structurer at NATIXIS.
 
