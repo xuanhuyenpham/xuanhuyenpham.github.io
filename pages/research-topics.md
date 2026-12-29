@@ -1,29 +1,17 @@
 # Research topics
 
-My [ResearchGate page](https://www.researchgate.net/profile/Huyen-Pham-18)
+## Stochastic control
 
-Main research topics
+Optimal control, mean field games, McKean–Vlasov dynamics, BSDEs and viscosity solutions
 
-- [Mathematical finance and quantitative finance](#mathematical-finance)
+## Mathematical finance
 
-- Optimal investment and risk management (liquidity, default risk)Robust portfolio selectionMarket microstructure and high frequency tradingReal options and energy markets
+Portfolio choice, risk management, trading, energy markets and financial economics
 
-- [Stochastic control and optimization](#stochastic-control)
+## Machine learning
 
-- Mean-field game, McKean-Vlasov control HJB equation and viscosity solutionsBackward stochastic differential equation
+Neural networks, reinforcement learning, generative models and time series
 
-- Machine learning
+## Numerical probability
 
-- Neural networks algorithms for stochastic control and PDEs
-
-- Reinforcement learning
-
-- Generative modeling
-
--[Numerical probabilities](#numerical-probability)
-
-- Quantization
-
-- Monte-Carlo methods
-
--[Large deviations and applications](#large-deviations)
+Monte Carlo methods, quantization, filtering and numerical schemes for stochastic equations
