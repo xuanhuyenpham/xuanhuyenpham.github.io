@@ -2,7 +2,7 @@
 
 [Master 2 Probabilités et Finance](https://finance.math.upmc.fr) · Sorbonne Université & École polytechnique
 
-[Course materials on Moodle](https://moodle-sciences-26.sorbonne-universite.fr/my/courses.php) · [Lab sessions](https://samymekk.github.io/Labs-Stochastic-Control-and-Machine-Learning/)
+[Course materials on Moodle](https://moodle-sciences-26.sorbonne-universite.fr/my/courses.php) · [Lab sessions](https://samymekk.github.io/teaching/stochastic-control-and-machine-learning/)
 
 ## Planning 2026–2027
 
