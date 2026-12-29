@@ -2,16 +2,16 @@
 
 ## Stochastic control
 
-Optimal control, mean field games, McKean–Vlasov dynamics, BSDEs and viscosity solutions
+Optimal control/transport, mean field games/control, McKean–Vlasov dynamics, BSDEs and viscosity solutions
 
 ## Mathematical finance
 
-Portfolio choice, risk management, trading, energy markets and financial economics
+Portfolio choice, risk management, robust optimisation, trading, energy markets and financial economics
 
 ## Machine learning
 
-Neural networks, reinforcement learning, generative models and time series
+Neural networks, reinforcement learning, policy gradient, generative models and time series
 
 ## Numerical probability
 
-Monte Carlo methods, quantization, filtering and numerical schemes for stochastic equations
+Deep learning, Monte Carlo methods, quantization, filtering and numerical schemes for stochastic equations
