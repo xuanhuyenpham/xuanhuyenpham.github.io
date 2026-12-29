@@ -6348,12 +6348,22 @@ function teamSection(s,md,id){
  d.append(cards);host.append(d)
  }
 }
-function topicPage(s,data){
+function topicDescriptions(md=''){
+ const entries=new Map()
+ for(const block of md.split(/^##[ \t]+/m).slice(1)){
+  const [title,...lines]=block.split(/\r?\n/)
+  entries.set(norm(title),lines.join(' ').trim())
+ }
+ return titles.map((title,i)=>entries.get(norm(title))||summaries[i])
+}
+function topicPage(s,data,topicMd){
+ const descriptions=topicDescriptions(topicMd)
  s.innerHTML='<h1>Research topics</h1><div class="directory"></div><a href="https://www.researchgate.net/profile/Huyen-Pham-18">ResearchGate ↗</a>'
  const holder=s.querySelector('.directory')
  topicIds.forEach((id,i)=>{
  const n=data.filter(t=>tagFor(t).includes('SFMN'[i])).length
- holder.insertAdjacentHTML('beforeend','<a href="#'+id+'"><span>'+titles[i]+' · '+n+'<small>'+summaries[i]+'</small></span></a>')
+ holder.insertAdjacentHTML('beforeend','<a href="#'+id+'"><span>'+titles[i]+' · '+n+'<small></small></span></a>')
+ holder.lastElementChild.querySelector('small').textContent=descriptions[i]
  })
 }
 function researchPage(s){
@@ -6400,7 +6410,7 @@ function rows(md){
  for(const r of old){const t=r.trim().split('|').slice(1,-1).map(clean);if(t.length==4&&t[0]&&!['Papers','---'].includes(t[0]))result.push(t)}
  return result
 }
-function bibliography(a,s,latest,older){
+function bibliography(a,s,latest,older,topicMd){
  a.classList.add('bib')
  let data=rows(latest)
  if(a.id!==recent){
@@ -6425,7 +6435,7 @@ function bibliography(a,s,latest,older){
  const chapters=new Set(["Neural networks-based algorithms for stochastic control and PDEs in finance","Discrete-time portfolio optimization under maximum drawdown constraint with partial information and deep learning resolution","Linear-Quadratic McKean-Vlasov Stochastic Differential Games","Long time asymptotics for optimal investment","Swing options valuation: a BSDE with constrained jump approach","Investment/consumption choice in illiquid markets with random trading times","Numerical approximation by quantization of control problems in finance under partial observation","Some methods and applications of large deviations in finance and insurance","Optimal quantization methods and applications to numerical methods in finance"].map(norm))
  const editorial=data.find(t=>t[3]==='Set-Valued and Variational Analysis · Editorial')
  data=data.filter(t=>t!==editorial&&!chapters.has(norm(plain(t[0]))))
- if(a.id==='research-topics')return topicPage(s,data)
+ if(a.id==='research-topics')return topicPage(s,data,topicMd)
  const idx=topicIds.indexOf(a.id)
  if(idx>=0)data=data.filter(t=>tagFor(t).includes('SFMN'[idx]))
  const labels=['Papers','Co-authors','Year','Journals']
@@ -6586,14 +6596,13 @@ function libraryList(a,s,md){
  };q.oninput()
 }
 
-function render(a,md,older){
+function render(a,md,older,topicMd){
  const s=document.createElement('section')
  if(['books','lecture-notes-and-book-chapters','popular-scientific-papers'].includes(a.id))libraryList(a,s,md)
- else if(analytical.includes(a.id))bibliography(a,s,md,older)
+ else if(analytical.includes(a.id))bibliography(a,s,md,older,topicMd)
  else if(group.includes(a.id))teamSection(s,md,a.id)
  else if(a.id==='research')researchPage(s)
  else{
- if(a.id==='research-topics')md=md.split('\n').filter(l=>!l.includes('#large-deviations')).join('\n').replace('-[Numerical','- [Numerical').replace('risk)Robust','risk) · Robust').replace('selectionMarket','selection · Market').replace('tradingReal','trading · Real').replace('solutionsBackward','solutions · Backward').replace('- Machine learning\n','- [Machine learning](#machine-learning)\n')
  if(a.id==='cv')md=md.replace(/^(Affiliations|Professional experience|Awards and Distinctions|Selected presentations|Education and academic degrees)$/gm,'## $1').replace('-[Louis','- [Louis').replace('Professor- ENSAE','Professor, ENSAE')
  s.innerHTML=safe(md)
  if(a.id==='mpd'){
@@ -6739,7 +6748,7 @@ async function updatePage(){
  if(!a||a.id==='events'||a.id==='publications'||visited.has(a.id))return
  visited.add(a.id)
  const args=analytical.includes(a.id)?await (catalog??=Promise.all([read(recent),read(archive)])):[await read(group.includes(a.id)?'my-research-team':a.id),null]
- render(a,...args);applySearch()
+ render(a,...args,a.id==='research-topics'?await read(a.id):undefined);applySearch()
  if(a.id==='news'){
  for(const h of a.querySelectorAll('h2')){
  if(!h.textContent.includes('AIDA-F')||!h.nextElementSibling?.matches('p'))continue
